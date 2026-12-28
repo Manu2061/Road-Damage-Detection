@@ -1,11 +1,14 @@
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
 
 # Virtual environments
 venv/
 road_env/
-.env/
+
+# Environment variables and secrets
+.env
+.env.*
 
 # Jupyter
 .ipynb_checkpoints/
@@ -15,7 +18,7 @@ dataset/
 .cache/
 *.zip
 
-# YOLO training outputs
+# YOLO training outputs and model weights
 runs/
 weights/
 *.pt
@@ -24,13 +27,8 @@ weights/
 # IDE
 .vscode/
 
-# Environment variables
-.env
-
 # Database
 *.sqlite3
 
 # Uploaded media
 media/
-
-.env

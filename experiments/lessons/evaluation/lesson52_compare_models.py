@@ -8,8 +8,7 @@ old_model_path = r"C:\Users\acer\OneDrive\Desktop\runs\detect\runs\detect\road_d
 new_model_path = r"C:\Users\acer\OneDrive\Desktop\runs\detect\runs\road_damage\lesson51_20epochs\weights\best.pt"
 
 # Folder containing the same 5 test images.
-image_folder = Path("comparison_images")
-
+image_folder = Path("experiments/assets/comparison_images")
 # Create separate output folders for each model.
 output_folder = Path("runs/model_comparison")
 
