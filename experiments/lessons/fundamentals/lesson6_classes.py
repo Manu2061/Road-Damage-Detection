@@ -1,7 +1,7 @@
 
 from ultralytics import YOLO
 
-model = YOLO("yolov8n.pt")
+model = YOLO("experiments/assets/yolov8n.pt")
 
 # Get class names
 names = model.names

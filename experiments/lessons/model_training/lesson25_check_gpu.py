@@ -15,7 +15,7 @@ if torch.cuda.is_available():
 
 # Load the lightweight YOLOv8 Nano pretrained model
 # The pretrained weights will download automatically if not present
-model = YOLO("yolov8n.pt")
+model = YOLO("experiments/assets/yolov8n.pt")
 
 # Display the number of model parameters
 parameters = sum(p.numel() for p in model.model.parameters())

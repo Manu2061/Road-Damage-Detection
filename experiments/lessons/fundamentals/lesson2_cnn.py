@@ -4,7 +4,7 @@ import torch
 import numpy as np
 
 # 1. Load road image
-image = cv2.imread("road.jpg")
+image = cv2.imread("experiments/assets/road.jpg")
 
 if image is None:
     print("Image not found!")

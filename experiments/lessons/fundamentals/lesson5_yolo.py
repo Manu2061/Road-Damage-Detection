@@ -2,7 +2,7 @@
 from ultralytics import YOLO
 
 # Load a lightweight pretrained YOLO model
-model = YOLO("yolov8n.pt")
+model = YOLO("experiments/assets/yolov8n.pt")
 
 print("YOLO model loaded successfully!")
 
@@ -14,11 +14,11 @@ model.info()
 from ultralytics import YOLO
 
 # Load pretrained model
-model = YOLO("yolov8n.pt")
+model = YOLO("experiments/assets/yolov8n.pt")
 
 # Detect objects in road image
 results = model.predict(
-    source="road.jpg",
+    source="experiments/assets/road.jpg",
     imgsz=416,
     conf=0.25,
     save=True

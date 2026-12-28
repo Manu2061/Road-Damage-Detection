@@ -4,7 +4,7 @@ from ultralytics import YOLO
 # Start with pretrained YOLOv8n weights.
 # This gives us a fresh training run, not a continuation
 # of our previous 3-epoch experiment.
-model = YOLO("yolov8n.pt")
+model = YOLO("experiments/assets/yolov8n.pt")
 
 # Train using our prepared road-damage dataset.
 model.train(

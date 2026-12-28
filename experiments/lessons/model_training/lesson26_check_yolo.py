@@ -9,7 +9,7 @@ assert torch.cuda.is_available(), "CUDA GPU not detected!"
 print("Using GPU:", torch.cuda.get_device_name(0))
 
 # Load our lightweight YOLOv8 Nano model
-model = YOLO("yolov8n.pt")
+model = YOLO("experiments/assets/yolov8n.pt")
 
 # Check the model's parameter count
 parameters = sum(

@@ -10,7 +10,7 @@ print("GPU:", torch.cuda.get_device_name(0))
 
 # Load pretrained YOLOv8 Nano weights
 # These weights provide general visual features
-model = YOLO("yolov8n.pt")
+model = YOLO("experiments/assets/yolov8n.pt")
 
 print("Starting road damage training test...")
 
