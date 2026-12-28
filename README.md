@@ -204,9 +204,48 @@ python manage.py runserver
 
 
 
-\## Model Information
 
-The project uses YOLOv8n, a lightweight object detection model.
+## Model Information
+
+The project uses YOLOv8n, a lightweight object detection model from Ultralytics.
+
+**Model configuration:**
+- Model: YOLOv8n
+- Image size: 416 × 416
+- Parameters: 3.13 million
+- Validation images: 1,330
+- Validation objects: 1,243
+
+### Evaluation Results
+
+| Metric | Score |
+|---|---:|
+| Precision | 34.8% |
+| Recall | 21.7% |
+| mAP50 | 20.1% |
+| mAP50-95 | 8.41% |
+
+### Class-wise Performance
+
+| Damage Class | Precision | Recall | mAP50 |
+|---|---:|---:|---:|
+| Longitudinal Crack | 25.2% | 17.0% | 13.4% |
+| Transverse Crack | 30.6% | 12.5% | 9.84% |
+| Alligator Crack | 38.8% | 35.7% | 33.4% |
+| Pothole | 44.5% | 21.5% | 23.7% |
+
+### Performance Analysis
+
+- Alligator Crack achieved the highest mAP50 at 33.4%.
+- Pothole achieved the highest precision at 44.5%.
+- Transverse Crack had the lowest recall at 12.5%.
+- The model requires further improvement to achieve reliable road damage detection.
+
+*Note: These results are from the validation dataset and do not guarantee equivalent performance on unseen real-world road images.*
+
+
+
+
 
 
 
