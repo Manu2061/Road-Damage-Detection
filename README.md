@@ -126,6 +126,18 @@ Road\_Damage\_Detection/
 
 
 
+
+## Screenshots
+
+### Web Application
+![Web Interface](screenshots/web-interface.png)
+
+### Road Damage Detection
+![Detection Result](screenshots/detection-result.png)
+
+
+
+
 \## Installation
 
 
