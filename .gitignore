@@ -32,3 +32,5 @@ weights/
 
 # Uploaded media
 media/
+
+.env
