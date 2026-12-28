@@ -1,222 +1,158 @@
-\# Road Damage Detection Using YOLOv8
+# Road Damage Detection Using YOLOv8
 
-
-
-\## Overview
+## Overview
 
 Road Damage Detection is a computer vision project that uses YOLOv8 to identify and locate different types of road damage from images.
 
-
-
 The project aims to assist in identifying road surface defects through automated object detection.
 
+## Objectives
 
+- Detect road damage from uploaded images.
+- Identify different categories of road damage.
+- Display detected damage with bounding boxes and confidence scores.
+- Provide a simple web interface for image-based detection.
 
-\## Objectives
+## Technologies Used
 
-\- Detect road damage from uploaded images.
+- Python
+- YOLOv8 (Ultralytics)
+- PyTorch
+- OpenCV
+- Django
+- HTML/CSS
 
-\- Identify different categories of road damage.
-
-\- Display detected damage with bounding boxes and confidence scores.
-
-\- Provide a simple web interface for image-based detection.
-
-
-
-\## Technologies Used
-
-\- Python
-
-\- YOLOv8 (Ultralytics)
-
-\- PyTorch
-
-\- OpenCV
-
-\- Django
-
-\- HTML/CSS
-
-
-
-\## Classes
+## Road Damage Classes
 
 The model is trained to detect four categories:
 
+1. Longitudinal Crack
+2. Transverse Crack
+3. Alligator Crack
+4. Pothole
 
-
-1\. Longitudinal Crack
-
-2\. Transverse Crack
-
-3\. Alligator Crack
-
-4\. Pothole
-
-
-
-\## Dataset
+## Dataset
 
 The project uses the India Road Damage dataset.
 
+The dataset was processed through the following steps:
 
+- Inspecting XML annotations.
+- Converting XML annotations into YOLO format.
+- Selecting four damage categories.
+- Cleaning and validating annotations.
+- Splitting the dataset into training and validation sets (80:20).
 
-The dataset was processed by:
+### Dataset Split
 
-\- Inspecting XML annotations.
+| Dataset | Images | Percentage |
+|---|---:|---:|
+| Training | 5,320 | 80% |
+| Validation | 1,330 | 20% |
+| **Total** | **6,650** | **100%** |
 
-\- Converting XML annotations into YOLO format.
-
-\- Selecting four damage categories.
-
-\- Cleaning and validating annotations.
-
-\- Splitting the dataset into training and validation sets (80:20).
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
-Road\_Damage\_Detection/
-
-├── comparison\_images/
-
+Road_Damage_Detection/
+├── comparison_images/
+├── screenshots/
 ├── config/
-
 ├── detection/
-
 │   ├── templates/
-
 │   ├── views.py
-
-│   └── yolo\_service.py
-
-├── lesson1\_image.py
-
-├── lesson2\_cnn.py
-
-├── lesson10\_find\_validxml.py
-
+│   └── yolo_service.py
+├── lesson1_image.py
+├── lesson2_cnn.py
+├── lesson10_find_validxml.py
 ├── ...
-
 ├── data.yaml
-
+├── requirements.txt
 ├── manage.py
-
 └── README.md
-
 ```
 
+## Features
 
-
-\## Features
-
-\- Image upload through a web interface.
-
-\- YOLOv8-based road damage detection.
-
-\- Bounding box visualization.
-
-\- Damage classification and confidence scores.
-
-
-
+- Image upload through a web interface.
+- YOLOv8-based road damage detection.
+- Bounding box visualization.
+- Damage classification.
+- Confidence score display.
+- Django-based web application.
 
 ## Screenshots
 
 ### Web Application
+
 ![Web Interface](screenshots/web-interface.png)
 
 ### Road Damage Detection
+
 ![Detection Result](screenshots/detection-result.png)
 
+## Installation
 
-
-
-\## Installation
-
-
-
-Clone the repository:
-
-
+### 1. Clone the Repository
 
 ```bash
-
 git clone https://github.com/Manu2061/Road-Damage-Detection.git
 
 cd Road-Damage-Detection
-
 ```
 
-
-
-Create a virtual environment:
-
-
+### 2. Create a Virtual Environment
 
 ```bash
-
-python -m venv road\_env
-
+python -m venv road_env
 ```
 
-
-
-Activate it on Windows:
-
-
+### 3. Activate the Environment (Windows)
 
 ```bash
-
-road\_env\\Scripts\\activate
-
+road_env\Scripts\activate
 ```
 
-
-
-Install dependencies (after creating requirements.txt):
-
-
+### 4. Install Dependencies
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
+### 5. Configure the Trained Model
 
+The trained YOLOv8 model weights (`best.pt`) are not included in this repository because large model files are excluded from Git.
 
-Run the Django application:
+To run the detection application, obtain the trained weights and place them in the expected model directory. Configure the model path in the application accordingly.
 
-
+### 6. Run the Django Application
 
 ```bash
-
 python manage.py runserver
-
 ```
 
+Open the application in your browser:
 
-
+```text
+http://127.0.0.1:8000/
+```
 
 ## Model Information
 
-The project uses YOLOv8n, a lightweight object detection model from Ultralytics.
+The project uses YOLOv8n, a lightweight object detection model developed by Ultralytics.
 
-**Model configuration:**
-- Model: YOLOv8n
-- Image size: 416 × 416
-- Parameters: 3.13 million
-- Validation images: 1,330
-- Validation objects: 1,243
+### Model Configuration
 
-### Evaluation Results
+| Configuration | Value |
+|---|---|
+| Model | YOLOv8n |
+| Image Size | 416 × 416 |
+| Parameters | 3.13 million |
+| Validation Images | 1,330 |
+| Validation Objects | 1,243 |
+| Dataset Split | 80:20 |
+
+### Overall Evaluation Results
 
 | Metric | Score |
 |---|---:|
@@ -241,57 +177,29 @@ The project uses YOLOv8n, a lightweight object detection model from Ultralytics.
 - Transverse Crack had the lowest recall at 12.5%.
 - The model requires further improvement to achieve reliable road damage detection.
 
-*Note: These results are from the validation dataset and do not guarantee equivalent performance on unseen real-world road images.*
+*Note: These results are measured on the validation dataset and do not guarantee equivalent performance on unseen real-world road images.*
 
+## Limitations
 
+- Detection performance depends on image quality and dataset diversity.
+- The model may miss some road damage or produce incorrect detections.
+- The model has not yet been extensively evaluated on Nepalese road conditions.
+- Further training and testing on diverse road images are needed.
 
+## Future Improvements
 
+- Improve model performance through additional training and dataset improvements.
+- Test the model on road images from Nepal.
+- Explore real-time road damage detection.
+- Integrate GPS-based road damage location mapping.
+- Improve detection performance across all four damage categories.
 
+## Author
 
+**Manu Saru Magar**
 
-Dataset split:
+GitHub: [Manu2061](https://github.com/Manu2061)
 
-\- Training: 80%
+---
 
-\- Validation: 20%
-
-
-
-\## Limitations
-
-\- Detection performance depends on image quality and dataset diversity.
-
-\- The model may miss some road damage or produce incorrect detections.
-
-\- Further training and testing on diverse road conditions are needed.
-
-
-
-\## Future Improvements
-
-\- Improve model accuracy through additional training and dataset improvements.
-
-\- Test on road images from Nepal.
-
-\- Explore real-time road damage detection.
-
-\- Integrate GPS-based damage location mapping.
-
-
-
-\## Author
-
-\*\*Manu Saru Magar\*\*
-
-
-
-GitHub: \[Manu2061](https://github.com/Manu2061)
-
-
-
-\---
-
-
-
-\*This project was developed as an individual computer vision project.\*
-
+*This project was developed as an individual computer vision project.*
