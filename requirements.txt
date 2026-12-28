@@ -1,0 +1,10 @@
+
+Django==5.2.20
+ultralytics==8.4.244
+torch==2.7.1+cu118
+torchvision==0.22.1+cu118
+opencv-python==5.1.0.95
+Pillow==13.0.0
+PyYAML==6.0.5
+
+--extra-index-url https://download.pytorch.org/whl/cu118
