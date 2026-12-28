@@ -4,7 +4,7 @@
 
 Road Damage Detection is a computer vision project that uses YOLOv8 to identify and locate different types of road damage from images.
 
-The project aims to assist in identifying road surface defects through automated object detection.
+The project aims to assist in identifying road surface defects through automated object detection using a Django web application.
 
 ## Objectives
 
@@ -15,7 +15,7 @@ The project aims to assist in identifying road surface defects through automated
 
 ## Technologies Used
 
-- Python
+- Python 3.13.2
 - YOLOv8 (Ultralytics)
 - PyTorch
 - OpenCV
@@ -55,22 +55,49 @@ The dataset was processed through the following steps:
 
 ```text
 Road_Damage_Detection/
-├── comparison_images/
-├── screenshots/
+│
 ├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
 ├── detection/
+│   ├── migrations/
 │   ├── templates/
+│   │   └── detection/
+│   │       └── upload.html
 │   ├── views.py
+│   ├── urls.py
 │   └── yolo_service.py
-├── lesson1_image.py
-├── lesson2_cnn.py
-├── lesson10_find_validxml.py
-├── ...
+│
+├── experiments/
+│   ├── assets/
+│   │   ├── comparison_images/
+│   │   └── road.jpg
+│   └── lessons/
+│       ├── fundamentals/
+│       ├── data_preparation/
+│       ├── model_training/
+│       ├── evaluation/
+│       ├── inference/
+│       └── visualization/
+│
+├── models/
+│   └── road_damage_best.pt
+│
+├── screenshots/
+├── docs/
+├── media/
+├── .env
+├── .gitignore
 ├── data.yaml
-├── requirements.txt
 ├── manage.py
+├── requirements.txt
 └── README.md
 ```
+
+**Note:** The dataset, virtual environment, generated media, and trained model weights are excluded from GitHub. The model file must be obtained separately.
 
 ## Features
 
@@ -109,23 +136,58 @@ python -m venv road_env
 
 ### 3. Activate the Environment (Windows)
 
-```bash
-road_env\Scripts\activate
+```powershell
+.\road_env\Scripts\Activate.ps1
 ```
 
 ### 4. Install Dependencies
 
 ```bash
+python -m pip install --upgrade pip
+
 pip install -r requirements.txt
 ```
 
-### 5. Configure the Trained Model
+The requirements file uses PyTorch CUDA 11.8 packages. A compatible NVIDIA GPU and CUDA-enabled PyTorch environment are required by the current inference implementation.
 
-The trained YOLOv8 model weights (`best.pt`) are not included in this repository because large model files are excluded from Git.
+### 5. Configure Environment Variables
 
-To run the detection application, obtain the trained weights and place them in the expected model directory. Configure the model path in the application accordingly.
+Create a `.env` file in the project root.
 
-### 6. Run the Django Application
+Generate a new Django secret key:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+
+Add the generated key to `.env`:
+
+```env
+DJANGO_SECRET_KEY=your_generated_secret_key
+DEBUG=True
+```
+
+Never commit your `.env` file or expose your secret key publicly.
+
+### 6. Configure the Trained Model
+
+The trained YOLOv8 weights are not included in this repository.
+
+Obtain the trained model and place it at:
+
+```text
+models/road_damage_best.pt
+```
+
+The detection service expects this exact filename and location.
+
+### 7. Apply Database Migrations
+
+```bash
+python manage.py migrate
+```
+
+### 8. Run the Django Application
 
 ```bash
 python manage.py runserver
@@ -185,6 +247,7 @@ The project uses YOLOv8n, a lightweight object detection model developed by Ultr
 - The model may miss some road damage or produce incorrect detections.
 - The model has not yet been extensively evaluated on Nepalese road conditions.
 - Further training and testing on diverse road images are needed.
+- The current inference implementation requires a CUDA-enabled NVIDIA GPU.
 
 ## Future Improvements
 
@@ -199,7 +262,5 @@ The project uses YOLOv8n, a lightweight object detection model developed by Ultr
 **Manu Saru Magar**
 
 GitHub: [Manu2061](https://github.com/Manu2061)
-
----
 
 *This project was developed as an individual computer vision project.*
