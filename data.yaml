@@ -1,0 +1,25 @@
+# YOLO needs a configuration file called data.yaml to 
+# understand where your images and labels are and what classes it 
+# should detect.
+
+
+# Main folder containing our YOLO dataset
+path: dataset/yolo
+
+# Folder containing images used to train the model
+train: images/train
+
+# Folder containing images used to validate the model
+# These images help evaluate the model during training
+val: images/val
+
+# Total number of road damage classes
+nc: 4
+
+# Class IDs and their corresponding damage names
+# IDs must match the IDs used in our YOLO annotation files
+names:
+  0: Longitudinal Crack
+  1: Transverse Crack
+  2: Alligator Crack
+  3: Pothole

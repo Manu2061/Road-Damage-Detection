@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Damage Detection</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f2937;
+        }
+
+        p {
+            text-align: center;
+            color: #6b7280;
+        }
+
+        input {
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>AI Road Damage Detection</h1>
+
+        <p>Upload a road image to detect possible damage.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <input
+                type="file"
+                name="road_image"
+                accept="image/jpeg,image/png"
+                required
+            >
+
+            <button type="submit">Detect Road Damage</button>
+        </form>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        {% if message %}
+            <h3>{{ message }}</h3>
+        {% endif %}
+
+        {% if result_image %}
+            <h3>Detection Result</h3>
+            <img src="{{ result_image }}" width="100%" alt="Annotated road image">
+        {% endif %}
+
+        {% if detections %}
+            <h3>Detected Damage</h3>
+
+            {% for item in detections %}
+                <p>
+                    {{ item.class_name }}
+                    — {{ item.confidence }}% confidence
+                </p>
+            {% endfor %}
+        {% elif message %}
+            <p>No damage detected at the current confidence threshold.</p>
+        {% endif %}
+
+    </div>
+</body>

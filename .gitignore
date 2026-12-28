@@ -1,0 +1,34 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+road_env/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset and cache
+dataset/
+.cache/
+*.zip
+
+# YOLO training outputs
+runs/
+weights/
+*.pt
+*.onnx
+
+# IDE
+.vscode/
+
+# Environment variables
+.env
+
+# Database
+*.sqlite3
+
+# Uploaded media
+media/
